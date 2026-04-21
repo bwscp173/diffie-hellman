@@ -1,3 +1,4 @@
+import secret
 def send_key(user:str, key:int):
     print(f"'{user}' is sending key '{key}'")
 
@@ -6,12 +7,13 @@ def recieve_key(user:str, key:int) -> int:
     return key
 
 
-bob_private_key = 3
-alice_private_key = 5
+bob_private_key = secret.bob_private_key
+alice_private_key = secret.alice_private_key
 
 public_key = 23
 g = 5 #idk what g stands for
-
+send_key("GLOBAL",public_key)
+send_key("GLOBAL",g)
 
 A = pow(g,
         alice_private_key,
@@ -38,6 +40,6 @@ print("Bob secret key:", bob_secret)
 print("Alice secret key:", alice_secret)
 
 if bob_secret == alice_secret:
-    print(""""Success!
+    print("""Success!
 Bob and Alice have the same shared secret key
 without showing the original private key""")
